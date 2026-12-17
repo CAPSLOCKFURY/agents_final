@@ -1,0 +1,27 @@
+# Secrets and local environment
+.env
+.env.local
+
+# Task specification directory
+task/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Local databases and vector stores
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+chroma_db/
+
+# IDE files
+.idea/
+.vscode/
+*.iml

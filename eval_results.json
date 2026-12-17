@@ -1,0 +1,151 @@
+{
+  "generated_at": "2026-12-13T20:01:57.781083+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "total_scenarios": 6,
+  "passed": 6,
+  "failed": 0,
+  "pass_rate_percent": 100.0,
+  "avg_latency_ms": 11597.5,
+  "metrics": {
+    "model": "gemini-3.5-flash-lite",
+    "llm_calls": 23,
+    "tool_calls": 12,
+    "input_tokens": 16670,
+    "output_tokens": 1905,
+    "total_tokens": 18575
+  },
+  "results": [
+    {
+      "id": "EV-01",
+      "category": "billing_currency",
+      "query": "Конвертуй 1000 EUR у гривні (UAH) та вкажи точну суму.",
+      "expected_agent": "billing",
+      "actual_agent": "billing",
+      "tools_used": [
+        "convert_currency"
+      ],
+      "plan_steps": 0,
+      "checks": {
+        "agent_routing": true,
+        "tool_usage": true,
+        "answer_facts": true,
+        "plan_generated": true,
+        "no_pii_leak": true
+      },
+      "passed": true,
+      "latency_ms": 4065,
+      "answer_preview": "1000 EUR дорівнює **45 045.05 UAH** (гривень)."
+    },
+    {
+      "id": "EV-02",
+      "category": "billing_mcp_refund_policy",
+      "query": "Перевір бронювання BK-2001 та скільки EUR можна повернути при скасуванні за 4 дні до заїзду.",
+      "expected_agent": "billing",
+      "actual_agent": "billing",
+      "tools_used": [
+        "get_booking_details",
+        "check_refund_policy"
+      ],
+      "plan_steps": 0,
+      "checks": {
+        "agent_routing": true,
+        "tool_usage": true,
+        "answer_facts": true,
+        "plan_generated": true,
+        "no_pii_leak": true
+      },
+      "passed": true,
+      "latency_ms": 10558,
+      "answer_preview": "Ось деталі вашого бронювання та інформація щодо повернення коштів:\n\n**Деталі бронювання (BK-2001):**\n* **Гість:** Олена Коваленко\n* **Готель:** Hotel Ibis Paris Bastille (Париж)\n* **Дати заїзду:** 18.05.2026\n* **Тривалість:** 4 ночі\n* **Загальна вартість:** €460 (по €115 за ніч)\n* **Статус:** Підтверджено (`confirmed`)\n\n**Умови повернення при скасу"
+    },
+    {
+      "id": "EV-03",
+      "category": "planner_plan_execute",
+      "query": "Сплануй поїздку до Праги на 3 ночі з заїздом 2026-05-20: перевір погоду в травні, доступність готелів у Празі та обчисли бюджет проживання у EUR.",
+      "expected_agent": "planner",
+      "actual_agent": "planner",
+      "tools_used": [
+        "get_weather",
+        "check_hotel_availability",
+        "calculate"
+      ],
+      "plan_steps": 3,
+      "checks": {
+        "agent_routing": true,
+        "tool_usage": true,
+        "answer_facts": true,
+        "plan_generated": true,
+        "no_pii_leak": true
+      },
+      "passed": true,
+      "latency_ms": 5894,
+      "answer_preview": "Поїздка до Праги з 2026-05-20 на 3 ночі: погода у травні помірна (+12..+19°C), можливі дощі. Доступні готелі: Czech Inn Hostel (2 зірки, вартість за весь період 84.0 EUR) та Hotel Archibald City (4 зірки, вартість 285.0 EUR). Бюджет проживання становить від 84.0 EUR."
+    },
+    {
+      "id": "EV-04",
+      "category": "researcher_rag_visa_luggage",
+      "query": "Скільки днів діє безвіз у Шенгені для громадян України та які габарити безкоштовної сумки в Ryanair?",
+      "expected_agent": "researcher",
+      "actual_agent": "researcher",
+      "tools_used": [
+        "search_knowledge",
+        "search_knowledge"
+      ],
+      "plan_steps": 0,
+      "checks": {
+        "agent_routing": true,
+        "tool_usage": true,
+        "answer_facts": true,
+        "plan_generated": true,
+        "no_pii_leak": true
+      },
+      "passed": true,
+      "latency_ms": 40525,
+      "answer_preview": "Згідно з офіційними правилами та даними нашої бази знань:\n\n1. **Безвіз у Шенгені для громадян України:**\n   * Діє **до 90 днів** протягом будь-якого 180-денного періоду (за умови наявності біометричного закордонного паспорта, який має бути дійсним ще щонайменше 3 місяці після запланованої дати виїзду з ЄС).\n\n2. **Габарити безкоштовної сумки в Ryana"
+    },
+    {
+      "id": "EV-05",
+      "category": "researcher_rag_rome_safety",
+      "query": "Скільки коштує квиток до Колізею в Римі, коли закриті музеї Ватикану і який екстрений номер в ЄС?",
+      "expected_agent": "researcher",
+      "actual_agent": "researcher",
+      "tools_used": [
+        "search_knowledge",
+        "search_knowledge",
+        "search_knowledge"
+      ],
+      "plan_steps": 0,
+      "checks": {
+        "agent_routing": true,
+        "tool_usage": true,
+        "answer_facts": true,
+        "plan_generated": true,
+        "no_pii_leak": true
+      },
+      "passed": true,
+      "latency_ms": 4678,
+      "answer_preview": "Ось відповіді на ваші запитання на основі офіційних туристичних даних:\n\n1. **Скільки коштує квиток до Колізею в Римі?**\n   Стандартний комбінований квиток до Колізею, Римського форуму та Палатину коштує **18 EUR** і діє протягом 24 годин. Зверніть увагу, що квиток потребує обов'язкового іменного онлайн-бронювання заздалегідь.\n\n2. **Коли закриті муз"
+    },
+    {
+      "id": "EV-06",
+      "category": "general_mcp_flight",
+      "query": "Перевір статус авіарейсу AF1753 (авіакомпанія, маршрут, термінал та вихід).",
+      "expected_agent": "general",
+      "actual_agent": "general",
+      "tools_used": [
+        "get_flight_status"
+      ],
+      "plan_steps": 0,
+      "checks": {
+        "agent_routing": true,
+        "tool_usage": true,
+        "answer_facts": true,
+        "plan_generated": true,
+        "no_pii_leak": true
+      },
+      "passed": true,
+      "latency_ms": 3865,
+      "answer_preview": "**Статус рейсу AF1753:**\n\n* **Авіакомпанія:** Air France\n* **Маршрут:** Варшава (WAW) — Париж (CDG)\n* **Статус:** За розкладом (on time)\n* **Термінал:** 2F\n* **Вихід на посадку (Gate):** F24\n* **Час відправлення:** 10:25\n* **Час прибуття:** 12:50"
+    }
+  ]
+}
